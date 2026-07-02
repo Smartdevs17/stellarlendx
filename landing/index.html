@@ -80,6 +80,193 @@
       text-align: center;
       padding: 5rem 2rem;
     }
+
+    .section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .metric-label {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .metric-value {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 0.3rem;
+    }
+
+    .metric-change {
+      font-size: 0.85rem;
+    }
+
+    .metric-change.positive { color: #22c55e; }
+    .metric-change.negative { color: #ef4444; }
+    .metric-change.neutral { color: var(--text-muted); }
+
+    .chart-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chart-container canvas {
+      width: 100%;
+      height: 260px;
+    }
+
+    .rankings-section,
+    .benchmarks-section,
+    .events-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .rankings-section h3,
+    .benchmarks-section h3,
+    .events-section h3 {
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.75rem 0.5rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 0.75rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    tr:hover td {
+      background: rgba(99, 102, 241, 0.05);
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+
+    .rank-1 { background: #f59e0b; color: #000; }
+    .rank-2 { background: #94a3b8; color: #000; }
+    .rank-3 { background: #b45309; color: #fff; }
+    .rank-default { background: var(--border); color: var(--text-muted); }
+
+    .events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .event-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.02);
+      border-left: 3px solid var(--border);
+    }
+
+    .event-item.liquidation { border-left-color: #ef4444; }
+    .event-item.bad_debt { border-left-color: #f59e0b; }
+    .event-item.parameter_change { border-left-color: #3b82f6; }
+
+    .event-type {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      font-weight: bold;
+      min-width: 100px;
+    }
+
+    .event-time {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .event-desc {
+      flex: 1;
+      font-size: 0.85rem;
+    }
+
+    .text-muted { color: var(--text-muted); }
+
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      .metrics-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
   </style>
 </head>
 
@@ -103,26 +290,288 @@
     </div>
   </section>
 
+  <section id="performance" class="section">
+    <h2 class="section-title">Pool Performance Dashboard</h2>
+    <p class="section-subtitle">Real-time performance tracking with historical data, benchmarking, and analytics.</p>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Total Value Locked</div>
+        <div class="metric-value" id="metric-tvl">$25,000,000</div>
+        <div class="metric-change positive">+2.4% (7d)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Avg Supply APY</div>
+        <div class="metric-value" id="metric-supply">3.5%</div>
+        <div class="metric-change positive">+0.2%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Avg Borrow APY</div>
+        <div class="metric-value" id="metric-borrow">5.3%</div>
+        <div class="metric-change negative">-0.1%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Active Pools</div>
+        <div class="metric-value" id="metric-pools">3</div>
+        <div class="metric-change neutral">Stable</div>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <canvas id="performanceChart"></canvas>
+    </div>
+
+    <div class="rankings-section">
+      <h3>Pool Rankings</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Pool</th>
+              <th>Score</th>
+              <th>TVL</th>
+              <th>Deposit APY</th>
+              <th>Borrow APY</th>
+              <th>Utilization</th>
+              <th>Efficiency</th>
+            </tr>
+          </thead>
+          <tbody id="rankings-body">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="benchmarks-section">
+      <h3>Benchmark Comparison</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Pool</th>
+              <th>Deposit APY</th>
+              <th>Borrow APY</th>
+              <th>Utilization</th>
+              <th>vs Compound</th>
+              <th>vs Aave</th>
+            </tr>
+          </thead>
+          <tbody id="benchmarks-body">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="events-section">
+      <h3>Recent Events</h3>
+      <div class="events-list" id="events-list">
+        <p class="text-muted">Loading events...</p>
+      </div>
+    </div>
+  </section>
+
   <footer style="text-align:center; padding:2rem;">
     <a id="footer-github" target="_blank">GitHub</a> |
-    <a id="footer-docs" target="_blank">Docs</a>
+    <a id="footer-docs" target="_blank">Docs</a> |
+    <a href="#performance">Performance</a>
   </footer>
 
   <!-- Script -->
   <script>
+    const API_BASE = CONFIG.API_BASE || "";
+
+    function formatCurrency(value) {
+      const num = typeof value === "string" ? parseFloat(value) : value;
+      if (num >= 1e12) return "$" + (num / 1e12).toFixed(2) + "T";
+      if (num >= 1e9) return "$" + (num / 1e9).toFixed(2) + "B";
+      if (num >= 1e6) return "$" + (num / 1e6).toFixed(2) + "M";
+      if (num >= 1e3) return "$" + (num / 1e3).toFixed(2) + "K";
+      return "$" + num.toFixed(2);
+    }
+
+    function formatPercent(value) {
+      return (value * 100).toFixed(2) + "%";
+    }
+
+    function drawChart(canvasId, data) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas || !data || data.length === 0) return;
+      const ctx = canvas.getContext("2d");
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = 260 * dpr;
+      canvas.style.width = rect.width + "px";
+      canvas.style.height = "260px";
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = 260;
+      const pad = { top: 20, right: 20, bottom: 30, left: 50 };
+      const chartW = w - pad.left - pad.right;
+      const chartH = h - pad.top - pad.bottom;
+
+      const values = data.map(d => d.value || d.depositApy || 0);
+      const maxV = Math.max(...values) * 1.1 || 1;
+      const minV = Math.min(...values) * 0.9 || 0;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Grid lines
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.top + (chartH / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(w - pad.right, y);
+        ctx.stroke();
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "11px Arial";
+        ctx.textAlign = "right";
+        const val = maxV - (maxV - minV) * (i / 4);
+        ctx.fillText(val.toFixed(2), pad.left - 8, y + 4);
+      }
+
+      // Line
+      ctx.beginPath();
+      ctx.strokeStyle = "#6366f1";
+      ctx.lineWidth = 2;
+      for (let i = 0; i < data.length; i++) {
+        const x = pad.left + (chartW / (data.length - 1)) * i;
+        const y = pad.top + chartH - ((values[i] - minV) / (maxV - minV)) * chartH;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Gradient fill
+      const gradient = ctx.createLinearGradient(0, pad.top, 0, pad.top + chartH);
+      gradient.addColorStop(0, "rgba(99, 102, 241, 0.2)");
+      gradient.addColorStop(1, "rgba(99, 102, 241, 0)");
+      ctx.fillStyle = gradient;
+      ctx.lineTo(pad.left + chartW, pad.top + chartH);
+      ctx.lineTo(pad.left, pad.top + chartH);
+      ctx.closePath();
+      ctx.fill();
+
+      // Labels
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "11px Arial";
+      ctx.textAlign = "center";
+      const labelStep = Math.max(1, Math.floor(data.length / 6));
+      for (let i = 0; i < data.length; i += labelStep) {
+        const x = pad.left + (chartW / (data.length - 1)) * i;
+        const label = data[i].timestamp ? new Date(data[i].timestamp).toLocaleDateString() : "";
+        ctx.fillText(label, x, h - 5);
+      }
+    }
+
+    async function loadRankings() {
+      try {
+        const res = await fetch(API_BASE + "/api/pool-performance/rankings");
+        const data = await res.json();
+        const tbody = document.getElementById("rankings-body");
+        tbody.innerHTML = data.map(r => {
+          const rankClass = r.rank <= 3 ? "rank-" + r.rank : "rank-default";
+          return "<tr>" +
+            "<td><span class=\"rank-badge " + rankClass + "\">" + r.rank + "</span></td>" +
+            "<td>" + r.poolName + "</td>" +
+            "<td>" + r.score.toFixed(1) + "</td>" +
+            "<td>" + formatCurrency(r.tvl) + "</td>" +
+            "<td>" + formatPercent(r.depositApy) + "</td>" +
+            "<td>" + formatPercent(r.borrowApy) + "</td>" +
+            "<td>" + formatPercent(r.utilizationRate) + "</td>" +
+            "<td>" + r.efficiency.toFixed(4) + "</td>" +
+            "</tr>";
+        }).join("");
+      } catch (e) {
+        document.getElementById("rankings-body").innerHTML =
+          "<tr><td colspan='8' class='text-muted'>Unable to load rankings</td></tr>";
+      }
+    }
+
+    async function loadBenchmarks() {
+      try {
+        const res = await fetch(API_BASE + "/api/pool-performance/comparisons");
+        const data = await res.json();
+        const tbody = document.getElementById("benchmarks-body");
+        tbody.innerHTML = data.map(c => {
+          const compoundSpread = (c.pool.depositApy - c.benchmark.depositApy) * 100;
+          const aaveSpread = (c.pool.depositApy - 0.041) * 100;
+          const spreadClass1 = compoundSpread >= 0 ? "positive" : "negative";
+          const spreadClass2 = aaveSpread >= 0 ? "positive" : "negative";
+          return "<tr>" +
+            "<td><strong>" + c.pool.name + "</strong></td>" +
+            "<td>" + formatPercent(c.pool.depositApy) + "</td>" +
+            "<td>" + formatPercent(c.pool.borrowApy) + "</td>" +
+            "<td>" + formatPercent(c.pool.utilizationRate) + "</td>" +
+            "<td class=\"" + spreadClass1 + "\">" + compoundSpread.toFixed(2) + "%</td>" +
+            "<td class=\"" + spreadClass2 + "\">" + aaveSpread.toFixed(2) + "%</td>" +
+            "</tr>";
+        }).join("");
+      } catch (e) {
+        document.getElementById("benchmarks-body").innerHTML =
+          "<tr><td colspan='6' class='text-muted'>Unable to load benchmarks</td></tr>";
+      }
+    }
+
+    async function loadEvents() {
+      try {
+        const res = await fetch(API_BASE + "/api/pool-performance/events?limit=5");
+        const events = await res.json();
+        const container = document.getElementById("events-list");
+        if (events.length === 0) {
+          container.innerHTML = "<p class='text-muted'>No recent events</p>";
+          return;
+        }
+        container.innerHTML = events.map(e => {
+          const typeLabel = e.type.replace(/_/g, " ");
+          const time = new Date(e.timestamp).toLocaleString();
+          return "<div class=\"event-item " + e.type + "\">" +
+            "<span class=\"event-type\">" + typeLabel + "</span>" +
+            "<span class=\"event-time\">" + time + "</span>" +
+            "<span class=\"event-desc\">" + (e.details.description || e.poolName) + "</span>" +
+            "<span class=\"severity-badge\">" + e.severity + "</span>" +
+            "</div>";
+        }).join("");
+      } catch (e) {
+        document.getElementById("events-list").innerHTML =
+          "<p class='text-muted'>Unable to load events</p>";
+      }
+    }
+
+    async function loadChart() {
+      try {
+        const res = await fetch(API_BASE + "/api/pool-performance/chart?poolAddress=pool_xlm_001&period=30d");
+        const data = await res.json();
+        drawChart("performanceChart", data.apyTrend || data.cumulativeReturns || []);
+      } catch (e) {
+        const canvas = document.getElementById("performanceChart");
+        if (canvas) {
+          canvas.style.display = "none";
+          const container = canvas.parentElement;
+          container.innerHTML = "<p class='text-muted'>Chart data unavailable</p>";
+        }
+      }
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
-      // meta tags
       document.getElementById("og-url").content = CONFIG.DOMAIN;
       document.getElementById("og-image").content = CONFIG.DOMAIN + "/og-image.jpg";
       document.getElementById("twitter-image").content = CONFIG.DOMAIN + "/og-image.jpg";
       document.getElementById("twitter-site").content = CONFIG.TWITTER;
 
-      // gitHub links
       document.getElementById("github-link").href = CONFIG.GITHUB;
       document.getElementById("github-btn").href = CONFIG.GITHUB;
       document.getElementById("footer-github").href = CONFIG.GITHUB;
       document.getElementById("footer-docs").href = CONFIG.GITHUB + "/tree/main/docs";
 
+      loadRankings();
+      loadBenchmarks();
+      loadEvents();
+      loadChart();
     });
   </script>
 
