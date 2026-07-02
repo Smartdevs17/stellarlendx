@@ -16,6 +16,10 @@ createPriceWebSocket(server);
 const subscriptionService = new SubscriptionService();
 subscriptionService.startKeeper();
 
+// Start pool performance snapshot keeper
+import { startSnapshotKeeper } from './services/poolPerformance.service';
+startSnapshotKeeper();
+
 server.listen(PORT, () => {
   logger.info(`StellarLend API server running on port ${PORT}`);
   logger.info(`Environment: ${config.server.env}`);
